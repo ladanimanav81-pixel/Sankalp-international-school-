@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sankalp International School — Digital Campus & WhatsApp ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F4F5;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --border-hairline: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent-obsidian: #18181B;
+      --accent-obsidian-hover: #27272A;
+      --lovable-coral: #F43F5E;
+      --lovable-peach: #FB923C;
+      --lovable-violet: #8B5CF6;
+      --success-bg: #ECFDF5;
+      --success-text: #047857;
+      --warning-bg: #FFFBEB;
+      --warning-text: #B45309;
+      --danger-bg: #FFF1F2;
+      --danger-text: #BE123C;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.04), 0 1px 2px rgba(24, 24, 27, 0.02);
+      --shadow-float: 0 12px 32px -8px rgba(24, 24, 27, 0.08), 0 4px 12px -2px rgba(24, 24, 27, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Lovable Signature Aurora Mesh */
+    .lovable-aurora {
+      background:
+        radial-gradient(at 15% 15%, rgba(244, 63, 94, 0.14) 0px, transparent 52%),
+        radial-gradient(at 85% 20%, rgba(251, 146, 60, 0.16) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(139, 92, 246, 0.13) 0px, transparent 55%),
+        #FAFAFA;
+    }
+
+    .lovable-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(244,63,94,0.08), rgba(251,146,60,0.08), rgba(139,92,246,0.08));
+      border: 1px solid rgba(244, 63, 94, 0.22);
+      color: #BE123C;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #F43F5E 0%, #FB923C 52%, #8B5CF6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--accent-obsidian);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+    .btn-primary:hover { background: var(--accent-obsidian-hover); }
+    .btn-lovable {
+      background: linear-gradient(135deg, #F43F5E 0%, #FB923C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.25);
+    }
+    .btn-lovable:hover { filter: brightness(1.04); }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+      box-shadow: var(--shadow-card);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Cards & Inputs */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: #18181B;
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+
+    /* Login View */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow-float);
+    }
+    .role-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .role-pill {
+      padding: 10px 8px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      background: #FFFFFF;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .role-pill.active {
+      border-color: #18181B;
+      background: #18181B;
+      color: #FFFFFF;
+    }
+    .role-pill span { display: block; font-size: 12px; font-weight: 600; }
+    .role-pill small { display: block; font-size: 10px; opacity: 0.75; margin-top: 2px; }
+
+    /* App Shell */
+    #app-shell { display: none; min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 260px;
+      background: #FFFFFF;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 14px 12px 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 2px;
+    }
+    .nav-item:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .nav-item.active {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--border-hairline);
+    }
+    .nav-item.hidden-role { display: none; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 64px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      gap: 12px;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+    }
+    .lang-btn {
+      padding: 4px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .content-wrap {
+      padding: 24px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 500; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; margin-top: 8px; color: var(--text-primary); }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pill-green { background: var(--success-bg); color: var(--success-text); }
+    .pill-amber { background: var(--warning-bg); color: var(--warning-text); }
+    .pill-rose { background: var(--danger-bg); color: var(--danger-text); }
+    .pill-zinc { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: 14px; background: #FFFFFF; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #FAFAFA;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFAFA; }
+
+    /* Grid layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Attendance Toggle */
+    .att-group { display: inline-flex; gap: 4px; background: var(--bg-subtle); padding: 3px; border-radius: 9px; }
+    .att-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .att-btn.present.active { background: #10B981; color: #fff; }
+    .att-btn.absent.active { background: #F43F5E; color: #fff; }
+    .att-btn.late.active { background: #F59E0B; color: #fff; }
+
+    /* QR Box */
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      padding: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F43F5E, #FB923C, #8B5CF6);
+      transition: width 0.3s ease;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: #18181B;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 960px) {
+      .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-float); }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODULE 1: AUTHENTICATION & RBAC LOGIN -->
+  <section id="login-screen" class="lovable-aurora">
+    <div class="login-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="brand-mark">S</div>
+          <div>
+            <h1 style="font-size:19px; font-weight:800;">Sankalp International School</h1>
+            <p style="font-size:12px; color:var(--text-muted);">Nurturing Excellence, Inspiring Tomorrow</p>
+          </div>
+        </div>
+        <span class="lovable-badge">Campus OS</span>
+      </div>
+
+      <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:18px;">
+        Sign in to manage live attendance, WhatsApp parent notifications, notices, and fee collections.
+      </p>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-size:12px; font-weight:600; color:var(--text-secondary);">Select Access Role (One-Click Demo)</label>
+        <div class="role-pill-grid" id="role-selector">
+          <div class="role-pill active" data-role="principal" onclick="selectLoginRole('principal')">
+            <span>Principal</span>
+            <small>Full Access</small>
+          </div>
+          <div class="role-pill" data-role="accountant" onclick="selectLoginRole('accountant')">
+            <span>Accountant</span>
+            <small>Fees & Notices</small>
+          </div>
+          <div class="role-pill" data-role="teacher" onclick="selectLoginRole('teacher')">
+            <span>Class Teacher</span>
+            <small>Attendance</small>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">School Staff ID / Email</label>
+          <input id="login-email" class="input" type="email" value="principal@sankalpschool.edu.in" required />
+        </div>
+        <div style="margin-bottom:18px;">
+          <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Security Passcode</label>
+          <input id="login-pass" class="input" type="password" value="••••••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">
+          Enter Digital Campus →
+        </button>
+      </form>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-hairline); display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+        <span>RBAC Protected Session</span>
+        <span class="font-mono">v2.6 • Anti-Ban Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell">
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div style="display:flex; align-items:center; gap:10px; padding:4px 8px 18px; border-bottom:1px solid var(--border-hairline);">
+          <div class="brand-mark" style="width:34px; height:34px; font-size:15px;">S</div>
+          <div style="min-width:0;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sankalp Int. School</div>
+            <div style="font-size:11px; color:var(--text-muted);" id="sidebar-role-badge">Director / Principal</div>
+          </div>
+        </div>
+
+        <div class="nav-section-label" data-i18n="nav_overview">Overview</div>
+        <div class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+          <span>📊</span> <span data-i18n="nav_dashboard">Live Dashboard</span>
+        </div>
+        <div class="nav-item" data-view="attendance" onclick="switchView('attendance')">
+          <span>✅</span> <span data-i18n="nav_attendance">Daily Attendance</span>
+        </div>
+
+        <div class="nav-section-label" data-i18n="nav_campus">Campus Directory</div>
+        <div class="nav-item" data-view="students" onclick="switchView('students')">
+          <span>🎓</span> <span data-i18n="nav_students">Student Directory</span>
+        </div>
+        <div class="nav-item" data-view="teachers" data-role-restrict="principal" onclick="switchView('teachers')">
+          <span>👩‍🏫</span> <span data-i18n="nav_teachers">Teacher Directory</span>
+        </div>
+
+        <div class="nav-section-label" data-i18n="nav_comms">Finance & WhatsApp</div>
+        <div class="nav-item" data-view="fees" data-role-restrict="principal,accountant" onclick="switchView('fees')">
+          <span>💳</span> <span data-i18n="nav_fees">Unpaid Fee Tracker</span>
+        </div>
+        <div class="nav-item" data-view="notices" data-role-restrict="principal,accountant" onclick="switchView('notices')">
+          <span>📢</span> <span data-i18n="nav_notices">Holiday & Fee Notices</span>
+        </div>
+        <div class="nav-item" data-view="whatsapp" data-role-restrict="principal,accountant" onclick="switchView('whatsapp')">
+          <span>💬</span> <span data-i18n="nav_whatsapp">WhatsApp QR Connect</span>
+        </div>
+        <div class="nav-item" data-view="antiban" data-role-restrict="principal,accountant" onclick="switchView('antiban')">
+          <span>🛡️</span> <span data-i18n="nav_antiban">Anti-Ban Engine</span>
+        </div>
+
+        <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--border-hairline);">
+          <button class="btn btn-secondary" style="width:100%;" onclick="logout()">
+            🚪 <span data-i18n="btn_logout">Switch Role / Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-area">
+        <header class="topbar">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button class="btn btn-secondary btn-sm mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+            <div>
+              <h2 id="topbar-title" style="font-size:16px; font-weight:700;">Live Principal Dashboard</h2>
+              <p style="font-size:11.5px; color:var(--text-muted);" id="topbar-subtitle">Sankalp International School • Academic Session 2026–27</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="wa-top-pill" class="pill-badge pill-green" style="cursor:pointer;" onclick="switchView('whatsapp')">● WhatsApp Connected</span>
+            <div class="lang-switcher">
+              <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+              <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+              <button class="lang-btn" data-lang="hinglish" onclick="setLanguage('hinglish')">Hinglish</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-wrap">
+
+          <!-- VIEW 1: LIVE PRINCIPAL DASHBOARD -->
+          <section id="view-dashboard" class="section-view active">
+            <!-- Quick Action Bar -->
+            <div class="card lovable-aurora" style="margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <span class="lovable-badge" style="margin-bottom:6px;">⚡ Instant Campus Actions</span>
+                <h3 style="font-size:17px;" data-i18n="dash_welcome">Good Morning, Principal — Campus Operations Live</h3>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="btn btn-lovable btn-sm" onclick="triggerAbsenteeBlast()">📲 <span data-i18n="qa_absent">Send Absentee Alert</span></button>
+                <button class="btn btn-primary btn-sm" onclick="switchView('notices')">📢 <span data-i18n="qa_holiday">Broadcast Holiday Notice</span></button>
+                <button class="btn btn-secondary btn-sm" onclick="switchView('fees')">💰 <span data-i18n="qa_fees">Filter Unpaid Fees</span></button>
+              </div>
+            </div>
+
+            <!-- 6 Real-Time KPI Cards -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label"><span data-i18n="kpi_total_students">Total Students</span> <span>🎓</span></div>
+                <div class="kpi-value" id="kpi-total">1,248</div>
+                <div style="margin-top:6px;"><span class="pill-badge pill-zinc">Nursery – Class 12</span></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span data-i18n="kpi_present">Present Today</span> <span class="pill-badge pill-green" id="kpi-present-pct">94.2%</span></div>
+                <div class="kpi-value" id="kpi-present-count">1,176</div>
+                <div style="margin-top:6px; font-size:12px; color:var(--text-muted);">Synced live from class teachers</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span data-i18n="kpi_absent">Absent Today</span> <span class="pill-badge pill-rose">Alert Ready</span></div>
+                <div class="kpi-value" id="kpi-absent-count">72</div>
+                <div style="margin-top:6px; font-size:12px; color:var(--text-muted);">68 parents notified via WA</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span data-i18n="kpi_staff">Staff Present</span> <span class="pill-badge pill-green">96.8%</span></div>
+                <div class="kpi-value">62 / 64</div>
+                <div style="margin-top:6px; font-size:12px; color:var(--text-muted);">2 faculty on approved leave</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span data-i18n="kpi_fee_today">Today's Fee Collection</span> <span>₹</span></div>
+                <div class="kpi-value" id="kpi-fee-collected">₹1,42,500</div>
+                <div style="margin-top:6px;"><span class="pill-badge pill-green">+18 receipts today</span></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span data-i18n="kpi_fee_due">Pending Fee Dues</span> <span class="pill-badge pill-amber">Overdue</span></div>
+                <div class="kpi-value" id="kpi-fee-pending">₹4,85,200</div>
+                <div style="margin-top:6px; font-size:12px; color:var(--text-muted);">Across 46 student accounts</div>
+              </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                  <div>
+                    <h4 style="font-size:15px;">Class-Wise Attendance (Nursery – 12th)</h4>
+                    <p style="font-size:12px; color:var(--text-muted);">Real-time presence % across sections</p>
+                  </div>
+                  <span class="pill-badge pill-zinc">Live</span>
+                </div>
+                <canvas id="classChart" height="190"></canvas>
+              </div>
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                  <div>
+                    <h4 style="font-size:15px;">7-Day Campus Attendance Trend</h4>
+                    <p style="font-size:12px; color:var(--text-muted);">Rolling weekly student turnout</p>
+                  </div>
+                  <span class="pill-badge pill-green">+1.4% vs last week</span>
+                </div>
+                <canvas id="trendChart" height="190"></canvas>
+              </div>
+            </div>
+
+            <!-- Live Activity Feed -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h4 style="font-size:15px;">Live Campus & WhatsApp Activity Feed</h4>
+                <span class="font-mono" style="font-size:11.5px; color:var(--text-muted);">Auto-updating log</span>
+              </div>
+              <div id="activity-feed" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: DAILY ATTENDANCE MODULE -->
+          <section id="view-attendance" class="section-view">
+            <div class="card" style="margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <select id="att-class-filter" class="select" style="width:160px;" onchange="renderAttendanceTable()">
+                  <option value="ALL">All Classes</option>
+                  <option value="Class 10-A">Class 10-A</option>
+                  <option value="Class 9-B">Class 9-B</option>
+                  <option value="Class 8-A">Class 8-A</option>
+                  <option value="Class 5-A">Class 5-A</option>
+                  <option value="Class 12-Sci">Class 12-Sci</option>
+                </select>
+                <span class="pill-badge pill-zinc" id="att-summary-pill">0 Present • 0 Absent • 0 Late</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="markAllPresent()">Mark All Present</button>
+                <button class="btn btn-lovable btn-sm" onclick="submitAndNotifyParents()">📲 Submit & Notify Parents</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll / Adm No.</th>
+                    <th>Student Name</th>
+                    <th>Class & Sec</th>
+                    <th>Parent WhatsApp</th>
+                    <th>Attendance Status</th>
+                  </tr>
+                </thead>
+                <tbody id="attendance-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 3: STUDENT DIRECTORY & BULK CSV IMPORT -->
+          <section id="view-students" class="section-view">
+            <div class="card" style="margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; flex-wrap:wrap; gap:10px; flex:1;">
+                <input id="stu-search" class="input" style="max-width:240px;" placeholder="Search name, roll, parent..." oninput="renderStudentsTable()" />
+                <select id="stu-class-filter" class="select" style="max-width:150px;" onchange="renderStudentsTable()">
+                  <option value="ALL">All Classes</option>
+                  <option value="Class 12-Sci">Class 12-Sci</option>
+                  <option value="Class 10-A">Class 10-A</option>
+                  <option value="Class 9-B">Class 9-B</option>
+                  <option value="Class 8-A">Class 8-A</option>
+                  <option value="Class 5-A">Class 5-A</option>
+                </select>
+                <select id="stu-fee-filter" class="select" style="max-width:150px;" onchange="renderStudentsTable()">
+                  <option value="ALL">All Fee Status</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Unpaid">Unpaid</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="downloadSampleCSV()">⬇ CSV Template</button>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                  📤 Bulk CSV Import
+                  <input type="file" accept=".csv" style="display:none;" onchange="handleCSVUpload(event)" />
+                </label>
+                <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ Add Student</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Adm No. / Roll</th>
+                    <th>Class</th>
+                    <th>Father / Mother</th>
+                    <th>Primary WhatsApp</th>
+                    <th>Term Fee</th>
+                    <th>Fee Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 4: TEACHER DIRECTORY -->
+          <section id="view-teachers" class="section-view">
+            <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:16px;">Faculty & Class Teacher Assignments</h3>
+                <p style="font-size:12.5px; color:var(--text-muted);">Manage teacher credentials, subjects, and attendance permissions</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="addSampleTeacher()">+ Add Faculty Member</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Teacher Name</th>
+                    <th>Assigned Class</th>
+                    <th>Primary Subject</th>
+                    <th>Login Email</th>
+                    <th>Today's Status</th>
+                  </tr>
+                </thead>
+                <tbody id="teachers-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 5: UNPAID FEE TRACKER & DEFAULTER FILTER -->
+          <section id="view-fees" class="section-view">
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:14px;">
+                <div>
+                  <label style="font-size:11.5px; font-weight:600; color:var(--text-muted);">Class / Section</label>
+                  <select id="fee-class-filter" class="select" onchange="renderFeesTable()">
+                    <option value="ALL">All Classes</option>
+                    <option value="Class 12-Sci">Class 12-Sci</option>
+                    <option value="Class 10-A">Class 10-A</option>
+                    <option value="Class 9-B">Class 9-B</option>
+                    <option value="Class 8-A">Class 8-A</option>
+                    <option value="Class 5-A">Class 5-A</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:11.5px; font-weight:600; color:var(--text-muted);">Pending Month</label>
+                  <select id="fee-month-filter" class="select" onchange="renderFeesTable()">
+                    <option value="ALL">All Months</option>
+                    <option value="Oct–Dec 2026">Oct–Dec 2026</option>
+                    <option value="Nov–Dec 2026">Nov–Dec 2026</option>
+                    <option value="Dec 2026">Dec 2026</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:11.5px; font-weight:600; color:var(--text-muted);">Min Due Amount (₹)</label>
+                  <input id="fee-min-amt" class="input" type="number" value="0" placeholder="0" oninput="renderFeesTable()" />
+                </div>
+                <div>
+                  <label style="font-size:11.5px; font-weight:600; color:var(--text-muted);">Min Overdue Days</label>
+                  <input id="fee-min-days" class="input" type="number" value="0" placeholder="0" oninput="renderFeesTable()" />
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; border-top:1px solid var(--border-hairline);">
+                <div style="font-size:13px; font-weight:600;" id="fee-filter-summary">Showing all accounts</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" onclick="exportDefaultersCSV()">📊 Export Defaulters (Excel/CSV)</button>
+                  <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨 Print Principal Report</button>
+                  <button class="btn btn-lovable btn-sm" onclick="sendBulkFeeReminders()">📲 One-Click Bulk Fee Reminder</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student & Class</th>
+                    <th>Parent WhatsApp</th>
+                    <th>Pending Period</th>
+                    <th>Overdue Days</th>
+                    <th>Due Amount</th>
+                    <th>Status</th>
+                    <th>Quick Action</th>
+                  </tr>
+                </thead>
+                <tbody id="fees-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 6: HOLIDAY & FEES NOTICE MANAGEMENT -->
+          <section id="view-notices" class="section-view">
+            <div class="grid-2">
+              <div class="card">
+                <h3 style="font-size:16px; margin-bottom:4px;">Draft School Circular / Notice</h3>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">Auto-fill templates in English, Hindi, or Hinglish and push to the Anti-Ban queue.</p>
+
+                <div class="grid-2" style="gap:10px; margin-bottom:12px;">
+                  <div>
+                    <label style="font-size:12px; font-weight:600;">Notice Category</label>
+                    <select id="notice-category" class="select" onchange="autoFillNotice()">
+                      <option value="holiday">Holiday Circular</option>
+                      <option value="fee">Fee Reminder Notice</option>
+                      <option value="exam">Exam Schedule</option>
+                      <option value="ptm">Parent-Teacher Meeting (PTM)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="font-size:12px; font-weight:600;">Template Language</label>
+                    <select id="notice-lang" class="select" onchange="autoFillNotice()">
+                      <option value="en">English</option>
+                      <option value="hi">हिंदी (Hindi)</option>
+                      <option value="hinglish">Hinglish</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                  <label style="font-size:12px; font-weight:600;">Target Audience</label>
+                  <select id="notice-audience" class="select">
+                    <option value="Entire School (1,248 Parents)">Entire School (1,248 Parents)</option>
+                    <option value="Unpaid Fee Defaulters (46 Parents)">Unpaid Fee Defaulters (46 Parents)</option>
+                    <option value="Class 10 & Class 12 Board Batches">Class 10 & Class 12 Board Batches</option>
+                    <option value="All Teaching Faculty (64 Staff)">All Teaching Faculty (64 Staff)</option>
+                  </select>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                  <label style="font-size:12px; font-weight:600;">Message Body (Supports {StudentName}, {ParentName}, {DueAmount})</label>
+                  <textarea id="notice-body" class="textarea" rows="5"></textarea>
+                </div>
+
+                <div style="margin-bottom:16px;">
+                  <label style="font-size:12px; font-weight:600;">Optional Circular Attachment (PDF / Image)</label>
+                  <input type="file" class="input" accept=".pdf,image/*" />
+                </div>
+
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-lovable" style="flex:1;" onclick="dispatchNotice()">🚀 Push to Anti-Ban WhatsApp Queue</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4 style="font-size:15px; margin-bottom:12px;">Recent Broadcast Circulars</h4>
+                <div id="notices-history" style="display:flex; flex-direction:column; gap:10px;"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 7: WHATSAPP QR SCAN & CONNECT MODULE -->
+          <section id="view-whatsapp" class="section-view">
+            <div class="grid-2">
+              <div class="card" style="text-align:center;">
+                <span class="lovable-badge" style="margin-bottom:10px;">Official School Gateway</span>
+                <h3 style="font-size:18px; margin-bottom:6px;">WhatsApp Connection Center</h3>
+                <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Link Sankalp International School's official WhatsApp number (+91 98250 71420)</p>
+
+                <div class="qr-box" id="qr-container"></div>
+
+                <div style="margin-top:16px; display:flex; justify-content:center; gap:8px; align-items:center;">
+                  <span id="wa-status-badge" class="pill-badge pill-green">● Connected & Active</span>
+                  <span class="font-mono" style="font-size:12px; color:var(--text-muted);" id="wa-device-info">Samsung S24 • Battery 88%</span>
+                </div>
+
+                <div style="margin-top:20px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" onclick="simulateQRSync()">🔄 Refresh QR / Re-Sync</button>
+                  <button class="btn btn-secondary btn-sm" onclick="toggleWAConnection()">🔌 Logout / Reset Session</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4 style="font-size:16px; margin-bottom:6px;">Test Message Delivery Sandbox</h4>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">Verify live WhatsApp dispatch immediately after scanning your device QR.</p>
+
+                <div style="margin-bottom:12px;">
+                  <label style="font-size:12px; font-weight:600;">Recipient WhatsApp Number</label>
+                  <input id="sandbox-phone" class="input font-mono" value="+91 98795 44120" />
+                </div>
+                <div style="margin-bottom:14px;">
+                  <label style="font-size:12px; font-weight:600;">Test Message</label>
+                  <textarea id="sandbox-msg" class="textarea" rows="4">Namaste! This is a verified test alert from Sankalp International School Digital Campus OS.</textarea>
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="sendSandboxTest()">Send Instant Test WhatsApp →</button>
+
+                <div id="sandbox-log" style="margin-top:14px; padding:12px; border-radius:12px; background:var(--bg-subtle); font-size:12px; color:var(--text-secondary);">
+                  Ready to dispatch test message via Anti-Ban worker.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 8: BUILT-IN ANTI-BAN ENGINE -->
+          <section id="view-antiban" class="section-view">
+            <div class="card lovable-aurora" style="margin-bottom:20px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+                <div>
+                  <span class="lovable-badge" style="margin-bottom:6px;">🛡️ Smart Queue & Throttling Worker</span>
+                  <h3 style="font-size:18px;">WhatsApp Anti-Ban Protection Engine</h3>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button id="queue-toggle-btn" class="btn btn-primary btn-sm" onclick="toggleQueueWorker()">⏸ Pause Queue Worker</button>
+                  <button class="btn btn-secondary btn-sm" onclick="runQueueStep()">⚡ Simulate Next Batch</button>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; margin-bottom:6px;">
+                <span>Daily Warm-Up Safe Cap Progress</span>
+                <span class="font-mono" id="warmup-label">312 / 1,000 messages sent today</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="warmup-bar" style="width:31.2%;"></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h4 style="font-size:15px; margin-bottom:14px;">Throttling & Safety Controls</h4>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <div class="grid-2" style="gap:10px;">
+                    <div>
+                      <label style="font-size:12px; font-weight:600;">Min Human Delay (sec)</label>
+                      <input id="ab-min-delay" class="input font-mono" type="number" value="8" />
+                    </div>
+                    <div>
+                      <label style="font-size:12px; font-weight:600;">Max Human Delay (sec)</label>
+                      <input id="ab-max-delay" class="input font-mono" type="number" value="25" />
+                    </div>
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div>
+                      <label style="font-size:12px; font-weight:600;">Batch Size Before Cool-Down</label>
+                      <input id="ab-batch-size" class="input font-mono" type="number" value="40" />
+                    </div>
+                    <div>
+                      <label style="font-size:12px; font-weight:600;">Cool-Down Pause (mins)</label>
+                      <input id="ab-cooldown" class="input font-mono" type="number" value="7" />
+                    </div>
+                  </div>
+                  <div>
+                    <label style="font-size:12px; font-weight:600;">Daily Warm-Up Cap (Max Messages)</label>
+                    <input id="ab-daily-cap" class="input font-mono" type="number" value="1000" onchange="updateWarmupUI()" />
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="showToast('Anti-Ban throttling rules saved & applied to worker.')">Save Safety Rules</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h4 style="font-size:15px;">Live Dynamic Spintax Engine</h4>
+                  <button class="btn btn-secondary btn-sm" onclick="generateSpintaxPreview()">🎲 Test Variation</button>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Automatically mutates greetings, punctuation, and closing signatures so bulk messages are never flagged as identical spam.</p>
+                <div class="font-mono" style="font-size:11.5px; background:var(--bg-subtle); padding:10px; border-radius:10px; margin-bottom:10px;">
+                  {Namaste|Hello|Dear Parent}, {aapke bacche|your ward} {StudentName} aaj Sankalp International School mein {absent hain|is marked absent today}{. | 🙏}
+                </div>
+                <div style="font-size:12px; font-weight:600; margin-bottom:4px;">Generated Unique Output Preview:</div>
+                <div id="spintax-output" style="padding:12px; border:1px solid var(--border-hairline); border-radius:10px; font-size:13px; background:#FFFFFF;">
+                  Namaste, aapke bacche Aarav Patel aaj Sankalp International School mein absent hain. 🙏
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD STUDENT MODAL -->
+  <div class="modal-backdrop" id="student-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="font-size:17px;">Add / Register Student</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeStudentModal()">✕</button>
+      </div>
+      <form onsubmit="saveNewStudent(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <input id="m-stu-name" class="input" placeholder="Student Full Name (e.g., Kavya Sharma)" required />
+        <div class="grid-2" style="gap:10px;">
+          <input id="m-stu-adm" class="input" placeholder="Admission No. (SIS-2026-109)" required />
+          <select id="m-stu-class" class="select">
+            <option value="Class 10-A">Class 10-A</option>
+            <option value="Class 9-B">Class 9-B</option>
+            <option value="Class 8-A">Class 8-A</option>
+            <option value="Class 5-A">Class 5-A</option>
+            <option value="Class 12-Sci">Class 12-Sci</option>
+          </select>
+        </div>
+        <input id="m-stu-parent" class="input" placeholder="Father / Mother Name" required />
+        <div class="grid-2" style="gap:10px;">
+          <input id="m-stu-wa" class="input" placeholder="WhatsApp (+91 98250 XXXXX)" required />
+          <input id="m-stu-fee" class="input" type="number" placeholder="Pending Fee (₹)" value="12500" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:6px;">Save Student Record</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    // =========================================================
+    // 1. SEED DATA FOR SANKALP INTERNATIONAL SCHOOL
+    // =========================================================
+    let currentRole = 'principal';
+    let currentLang = 'en';
+    let waConnected = true;
+    let queuePaused = false;
+    let sentTodayCount = 312;
+
+    const studentsData = [
+      { id: 1, adm: 'SIS-2026-101', roll: '01', name: 'Aarav Patel', classSec: 'Class 10-A', parent: 'Rajeshbhai Patel', whatsapp: '+91 98250 11201', feeAmt: 14500, paidAmt: 14500, dueAmt: 0, period: 'Oct–Dec 2026', overdueDays: 0, feeStatus: 'Paid', attendance: 'Present' },
+      { id: 2, adm: 'SIS-2026-102', roll: '02', name: 'Diya Shah', classSec: 'Class 10-A', parent: 'Mehulbhai Shah', whatsapp: '+91 98250 11202', feeAmt: 14500, paidAmt: 5000, dueAmt: 9500, period: 'Oct–Dec 2026', overdueDays: 24, feeStatus: 'Partial', attendance: 'Absent' },
+      { id: 3, adm: 'SIS-2026-103', roll: '03', name: 'Vihaan Desai', classSec: 'Class 12-Sci', parent: 'Nilesh Desai', whatsapp: '+91 98795 22301', feeAmt: 18500, paidAmt: 0, dueAmt: 18500, period: 'Oct–Dec 2026', overdueDays: 38, feeStatus: 'Unpaid', attendance: 'Present' },
+      { id: 4, adm: 'SIS-2026-104', roll: '04', name: 'Ananya Joshi', classSec: 'Class 9-B', parent: 'Chirag Joshi', whatsapp: '+91 98240 33409', feeAmt: 13000, paidAmt: 13000, dueAmt: 0, period: 'Oct–Dec 2026', overdueDays: 0, feeStatus: 'Paid', attendance: 'Present' },
+      { id: 5, adm: 'SIS-2026-105', roll: '05', name: 'Kabir Mehta', classSec: 'Class 8-A', parent: 'Hitesh Mehta', whatsapp: '+91 99099 44512', feeAmt: 12000, paidAmt: 0, dueAmt: 12000, period: 'Nov–Dec 2026', overdueDays: 19, feeStatus: 'Unpaid', attendance: 'Absent' },
+      { id: 6, adm: 'SIS-2026-106', roll: '06', name: 'Myra Trivedi', classSec: 'Class 5-A', parent: 'Krunal Trivedi', whatsapp: '+91 97277 55618', feeAmt: 10500, paidAmt: 5500, dueAmt: 5000, period: 'Dec 2026', overdueDays: 11, feeStatus: 'Partial', attendance: 'Late' },
+      { id: 7, adm: 'SIS-2026-107', roll: '07', name: 'Rohan Parmar', classSec: 'Class 12-Sci', parent: 'Bharatbhai Parmar', whatsapp: '+91 98251 66720', feeAmt: 18500, paidAmt: 0, dueAmt: 18500, period: 'Oct–Dec 2026', overdueDays: 42, feeStatus: 'Unpaid', attendance: 'Present' },
+      { id: 8, adm: 'SIS-2026-108', roll: '08', name: 'Kiara Pandya', classSec: 'Class 9-B', parent: 'Sandeep Pandya', whatsapp: '+91 98980 77825', feeAmt: 13000, paidAmt: 13000, dueAmt: 0, period: 'Oct–Dec 2026', overdueDays: 0, feeStatus: 'Paid', attendance: 'Present' }
+    ];
+
+    const teachersData = [
+      { name: 'Mrs. Neha Sharma', classAssigned: 'Class 10-A', subject: 'Mathematics', email: 'neha.sharma@sankalpschool.edu.in', status: 'Present' },
+      { name: 'Mr. Amitabh Verma', classAssigned: 'Class 12-Sci', subject: 'Physics', email: 'amitabh.verma@sankalpschool.edu.in', status: 'Present' },
+      { name: 'Ms. Priya Nair', classAssigned: 'Class 9-B', subject: 'English Literature', email: 'priya.nair@sankalpschool.edu.in', status: 'Present' },
+      { name: 'Mr. Rajesh Solanki', classAssigned: 'Class 8-A', subject: 'Science & Tech', email: 'rajesh.solanki@sankalpschool.edu.in', status: 'Present' },
+      { name: 'Mrs. Kavita Bhatt', classAssigned: 'Class 5-A', subject: 'Environmental Studies', email: 'kavita.bhatt@sankalpschool.edu.in', status: 'On Leave' }
+    ];
+
+    const activityLogs = [
+      { time: '09:18 AM', text: 'Mrs. Neha Sharma submitted Class 10-A attendance (41/42 Present).', tag: 'Attendance' },
+      { time: '09:20 AM', text: 'Anti-Ban Worker dispatched Absentee WhatsApp alert to Mehulbhai Shah (Diya Shah).', tag: 'WhatsApp' },
+      { time: '10:05 AM', text: 'Fee receipt #SIS-8841 generated for Aarav Patel (₹14,500 Paid).', tag: 'Accounts' },
+      { time: '11:12 AM', text: 'Winter Sports & Annual Day circular scheduled for Entire School.', tag: 'Notice' }
+    ];
+
+    const noticesHistory = [
+      { title: 'Uttarayan / Makar Sankranti Vacation Circular', audience: 'Entire School (1,248 Parents)', lang: 'Hinglish', time: 'Today, 10:30 AM' },
+      { title: 'Term-II Fee Reminder (Overdue Accounts)', audience: 'Unpaid Fee Defaulters (46 Parents)', lang: 'English', time: 'Yesterday, 04:15 PM' }
+    ];
+
+    // =========================================================
+    // 2. TRILINGUAL LOCALES (EN / HINDI / HINGLISH)
+    // =========================================================
+    const i18n = {
+      en: {
+        nav_overview: 'Overview',
+        nav_dashboard: 'Live Dashboard',
+        nav_attendance: 'Daily Attendance',
+        nav_campus: 'Campus Directory',
+        nav_students: 'Student Directory',
+        nav_teachers: 'Teacher Directory',
+        nav_comms: 'Finance & WhatsApp',
+        nav_fees: 'Unpaid Fee Tracker',
+        nav_notices: 'Holiday & Fee Notices',
+        nav_whatsapp: 'WhatsApp QR Connect',
+        nav_antiban: 'Anti-Ban Engine',
+        btn_logout: 'Switch Role / Logout',
+        dash_welcome: 'Good Morning, Principal — Campus Operations Live',
+        qa_absent: 'Send Absentee Alert',
+        qa_holiday: 'Broadcast Holiday Notice',
+        qa_fees: 'Filter Unpaid Fees',
+        kpi_total_students: 'Total Students',
+        kpi_present: 'Present Today',
+        kpi_absent: 'Absent Today',
+        kpi_staff: 'Staff Present',
+        kpi_fee_today: "Today's Fee Collection",
+        kpi_fee_due: 'Pending Fee Dues'
+      },
+      hi: {
+        nav_overview: 'मुख्य अवलोकन',
+        nav_dashboard: 'लाइव डैशबोर्ड',
+        nav_attendance: 'दैनिक उपस्थिति',
+        nav_campus: 'स्कूल डायरेक्टरी',
+        nav_students: 'छात्र सूची',
+        nav_teachers: 'शिक्षक सूची',
+        nav_comms: 'वित्त और व्हाट्सएप',
+        nav_fees: 'बकाया फीस ट्रैकर',
+        nav_notices: 'अवकाश और फीस सूचना',
+        nav_whatsapp: 'व्हाट्सएप QR कनेक्ट',
+        nav_antiban: 'एंटी-बैन सुरक्षा इंजन',
+        btn_logout: 'भूमिका बदलें / लॉगआउट',
+        dash_welcome: 'सुप्रभात प्रधानाचार्य जी — संकल्प इंटरनेशनल स्कूल लाइव',
+        qa_absent: 'अनुपस्थित अलर्ट भेजें',
+        qa_holiday: 'अवकाश सूचना भेजें',
+        qa_fees: 'बकाया फीस देखें',
+        kpi_total_students: 'कुल छात्र',
+        kpi_present: 'आज उपस्थित',
+        kpi_absent: 'आज अनुपस्थित',
+        kpi_staff: 'उपस्थित स्टाफ',
+        kpi_fee_today: 'आज का फीस संग्रह',
+        kpi_fee_due: 'कुल बकाया फीस'
+      },
+      hinglish: {
+        nav_overview: 'Overview',
+        nav_dashboard: 'Live Dashboard',
+        nav_attendance: 'Daily Attendance',
+        nav_campus: 'Campus Directory',
+        nav_students: 'Students List',
+        nav_teachers: 'Teachers List',
+        nav_comms: 'Fees & WhatsApp',
+        nav_fees: 'Unpaid Fee Filter',
+        nav_notices: 'Holiday & Fee Notice',
+        nav_whatsapp: 'WhatsApp QR Connect',
+        nav_antiban: 'Anti-Ban Engine',
+        btn_logout: 'Role Change / Logout',
+        dash_welcome: 'Namaste Principal Sir — Campus Live Stats',
+        qa_absent: 'Absentee Alert Bhejein',
+        qa_holiday: 'Holiday Notice Broadcast',
+        qa_fees: 'Unpaid Fees Filter Karein',
+        kpi_total_students: 'Total Students',
+        kpi_present: 'Aaj Present',
+        kpi_absent: 'Aaj Absent',
+        kpi_staff: 'Staff Present',
+        kpi_fee_today: 'Aaj Ki Fee Collection',
+        kpi_fee_due: 'Pending Fee Dues'
+      }
+    };
+
+    const noticeTemplates = {
+      holiday: {
+        en: 'Dear {ParentName}, Sankalp International School will remain closed tomorrow on account of a declared school holiday. Regular classes resume the following day.',
+        hi: 'नमस्ते {ParentName}, संकल्प इंटरनेशनल स्कूल कल घोषित अवकाश के कारण बंद रहेगा। नियमित कक्षाएं अगले दिन से शुरू होंगी।',
+        hinglish: 'Namaste {ParentName}, Sankalp International School kal holiday ke kaaran band rahega. Regular classes agle din se shuru hongi.'
+      },
+      fee: {
+        en: 'Dear {ParentName}, this is a gentle reminder that term fee of ₹{DueAmount} for {StudentName} is overdue. Kindly clear the dues at the school office or online.',
+        hi: 'नमस्ते {ParentName}, आपके बच्चे {StudentName} की ₹{DueAmount} की स्कूल फीस बकाया है। कृपया शीघ्र भुगतान करें।',
+        hinglish: 'Namaste {ParentName}, aapke bacche {StudentName} ki ₹{DueAmount} ki school fee pending hai. Kripya jald jama karwayein.'
+      },
+      exam: {
+        en: 'Dear {ParentName}, the Term-II Assessment timetable for {StudentName} has been published. Please ensure timely arrival at Sankalp International School.',
+        hi: 'नमस्ते {ParentName}, {StudentName} की आगामी परीक्षा समय-सारणी जारी कर दी गई है। कृपया समय पर स्कूल भेजें।',
+        hinglish: 'Namaste {ParentName}, {StudentName} ka Term-II Exam timetable aa gaya hai. Kripya bacche ko time par school bhejein.'
+      },
+      ptm: {
+        en: 'Dear {ParentName}, you are cordially invited to the Parent-Teacher Meeting (PTM) this Saturday from 9:00 AM to 12:00 PM at Sankalp International School.',
+        hi: 'नमस्ते {ParentName}, इस शनिवार सुबह 9:00 से 12:00 बजे तक संकल्प इंटरनेशनल स्कूल में अभिभावक-शिक्षक बैठक (PTM) आयोजित की गई है।',
+        hinglish: 'Namaste {ParentName}, is Saturday subah 9:00 se 12:00 baje tak Sankalp International School mein PTM rakhi gayi hai.'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.getElementById('notice-lang').value = lang;
+      autoFillNotice();
+      showToast(`Language switched to ${lang.toUpperCase()}`);
+    }
+
+    // =========================================================
+    // 3. RBAC AUTHENTICATION
+    // =========================================================
+    function selectLoginRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-pill').forEach(p => p.classList.toggle('active', p.dataset.role === role));
+      const emails = {
+        principal: 'principal@sankalpschool.edu.in',
+        accountant: 'accounts@sankalpschool.edu.in',
+        teacher: 'neha.sharma@sankalpschool.edu.in'
+      };
+      document.getElementById('login-email').value = emails[role];
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-shell').style.display = 'block';
+
+      const roleTitles = {
+        principal: 'Director / Principal',
+        accountant: 'Admin / Accountant',
+        teacher: 'Class Teacher (10-A)'
+      };
+      document.getElementById('sidebar-role-badge').textContent = roleTitles[currentRole];
+
+      // Enforce RBAC visibility
+      document.querySelectorAll('[data-role-restrict]').forEach(item => {
+        const allowed = item.getAttribute('data-role-restrict').split(',');
+        item.classList.toggle('hidden-role', !allowed.includes(currentRole));
+      });
+
+      const defaultView = currentRole === 'accountant' ? 'fees' : currentRole === 'teacher' ? 'attendance' : 'dashboard';
+      switchView(defaultView);
+      initCharts();
+      renderAll();
+      showToast(`Logged in as ${roleTitles[currentRole]}`);
+    }
+
+    function logout() {
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewId));
+      document.getElementById('sidebar').classList.remove('open');
+
+      const titles = {
+        dashboard: 'Live Principal Dashboard',
+        attendance: 'Daily Attendance & Parent Alert Sheet',
+        students: 'Student Directory & Bulk Import',
+        teachers: 'Faculty & Teacher Directory',
+        fees: 'Unpaid Fee Defaulter Filter & Tracker',
+        notices: 'Holiday & Fees Notice Broadcaster',
+        whatsapp: 'WhatsApp QR Connection Center',
+        antiban: 'Built-in Anti-Ban Protection Engine'
+      };
+      document.getElementById('topbar-title').textContent = titles[viewId] || 'Sankalp International School';
+    }
+
+    // =========================================================
+    // 4. RENDERING & INTERACTIVE MODULES
+    // =========================================================
+    function renderAll() {
+      renderActivityFeed();
+      renderAttendanceTable();
+      renderStudentsTable();
+      renderTeachersTable();
+      renderFeesTable();
+      renderNoticesHistory();
+      autoFillNotice();
+      renderQRCode();
+      updateWarmupUI();
+    }
+
+    function renderActivityFeed() {
+      const box = document.getElementById('activity-feed');
+      box.innerHTML = activityLogs.map(log => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid var(--border-hairline); border-radius:12px; background:#FAFAFA; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill-badge pill-zinc">${log.tag}</span>
+            <span style="font-size:13px;">${log.text}</span>
+          </div>
+          <span class="font-mono" style="font-size:11.5px; color:var(--text-muted); white-space:nowrap;">${log.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function pushActivity(tag, text) {
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      activityLogs.unshift({ time: now, tag, text });
+      renderActivityFeed();
+    }
+
+    // Attendance
+    function renderAttendanceTable() {
+      const filter = document.getElementById('att-class-filter').value;
+      const list = studentsData.filter(s => filter === 'ALL' || s.classSec === filter);
+      const tbody = document.getElementById('attendance-tbody');
+
+      tbody.innerHTML = list.map(s => `
+        <tr>
+          <td class="font-mono" style="font-size:12px;">#${s.roll} • ${s.adm}</td>
+          <td style="font-weight:600;">${s.name}</td>
+          <td><span class="pill-badge pill-zinc">${s.classSec}</span></td>
+          <td class="font-mono" style="font-size:12.5px;">${s.whatsapp}</td>
+          <td>
+            <div class="att-group">
+              <button class="att-btn present ${s.attendance === 'Present' ? 'active' : ''}" onclick="setStudentAtt(${s.id}, 'Present')">Present</button>
+              <button class="att-btn absent ${s.attendance === 'Absent' ? 'active' : ''}" onclick="setStudentAtt(${s.id}, 'Absent')">Absent</button>
+              <button class="att-btn late ${s.attendance === 'Late' ? 'active' : ''}" onclick="setStudentAtt(${s.id}, 'Late')">Late</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      const p = list.filter(x => x.attendance === 'Present').length;
+      const a = list.filter(x => x.attendance === 'Absent').length;
+      const l = list.filter(x => x.attendance === 'Late').length;
+      document.getElementById('att-summary-pill').textContent = `${p} Present • ${a} Absent • ${l} Late`;
+    }
+
+    function setStudentAtt(id, status) {
+      const stu = studentsData.find(s => s.id === id);
+      if (stu) stu.attendance = status;
+      renderAttendanceTable();
+    }
+
+    function markAllPresent() {
+      studentsData.forEach(s => s.attendance = 'Present');
+      renderAttendanceTable();
+      showToast('All visible students marked Present.');
+    }
+
+    function submitAndNotifyParents() {
+      const absentees = studentsData.filter(s => s.attendance === 'Absent');
+      sentTodayCount += absentees.length;
+      updateWarmupUI();
+      pushActivity('WhatsApp', `Attendance submitted. ${absentees.length} personalized Hinglish/EN absentee alerts queued.`);
+      showToast(`Attendance saved! ${absentees.length} absentee parent alerts sent via Anti-Ban queue.`);
+    }
+
+    function triggerAbsenteeBlast() {
+      const absentees = studentsData.filter(s => s.attendance === 'Absent');
+      sentTodayCount += absentees.length;
+      updateWarmupUI();
+      pushActivity('WhatsApp', `Principal triggered instant Absentee Alert for ${absentees.length} absent students.`);
+      showToast(`Dispatched ${absentees.length} absentee alerts to parents!`);
+    }
+
+    // Students Directory & Bulk Import
+    function renderStudentsTable() {
+      const q = document.getElementById('stu-search').value.toLowerCase();
+      const cls = document.getElementById('stu-class-filter').value;
+      const fee = document.getElementById('stu-fee-filter').value;
+
+      const filtered = studentsData.filter(s => {
+        const matchQ = s.name.toLowerCase().includes(q) || s.parent.toLowerCase().includes(q) || s.adm.toLowerCase().includes(q);
+        const matchCls = cls === 'ALL' || s.classSec === cls;
+        const matchFee = fee === 'ALL' || s.feeStatus === fee;
+        return matchQ && matchCls && matchFee;
+      });
+
+      document.getElementById('students-tbody').innerHTML = filtered.map(s => {
+        const badgeClass = s.feeStatus === 'Paid' ? 'pill-green' : s.feeStatus === 'Partial' ? 'pill-amber' : 'pill-rose';
+        return `
+          <tr>
+            <td style="font-weight:600;">${s.name}</td>
+            <td class="font-mono" style="font-size:12px;">${s.adm}</td>
+            <td><span class="pill-badge pill-zinc">${s.classSec}</span></td>
+            <td>${s.parent}</td>
+            <td class="font-mono" style="font-size:12.5px;">${s.whatsapp}</td>
+            <td class="font-mono">₹${s.feeAmt.toLocaleString('en-IN')}</td>
+            <td><span class="pill-badge ${badgeClass}">${s.feeStatus}</span></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="deleteStudent(${s.id})">Delete</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openStudentModal() { document.getElementById('student-modal').classList.add('open'); }
+    function closeStudentModal() { document.getElementById('student-modal').classList.remove('open'); }
+
+    function saveNewStudent(e) {
+      e.preventDefault();
+      const due = Number(document.getElementById('m-stu-fee').value) || 0;
+      studentsData.unshift({
+        id: Date.now(),
+        adm: document.getElementById('m-stu-adm').value,
+        roll: String(studentsData.length + 1).padStart(2, '0'),
+        name: document.getElementById('m-stu-name').value,
+        classSec: document.getElementById('m-stu-class').value,
+        parent: document.getElementById('m-stu-parent').value,
+        whatsapp: document.getElementById('m-stu-wa').value,
+        feeAmt: 14500,
+        paidAmt: 14500 - due,
+        dueAmt: due,
+        period: 'Oct–Dec 2026',
+        overdueDays: due > 0 ? 15 : 0,
+        feeStatus: due === 0 ? 'Paid' : 'Unpaid',
+        attendance: 'Present'
+      });
+      closeStudentModal();
+      renderAll();
+      showToast('New student added to Sankalp International School directory.');
+    }
+
+    function deleteStudent(id) {
+      const idx = studentsData.findIndex(s => s.id === id);
+      if (idx > -1) studentsData.splice(idx, 1);
+      renderAll();
+      showToast('Student record removed.');
+    }
+
+    function downloadSampleCSV() {
+      const csv = "AdmissionNo,StudentName,ClassSection,ParentName,WhatsAppNumber,TermFee,DueAmount
+SIS-2026-201,Aryan Kulkarni,Class 10-A,Suresh Kulkarni,+91 98250 99001,14500,0
+SIS-2026-202,Nandini Rao,Class 8-A,Prakash Rao,+91 98250 99002,12000,6000";
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Sankalp_School_Bulk_Import_Template.csv';
+      a.click();
+    }
+
+    function handleCSVUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const lines = evt.target.result.split(/?
+/).slice(1).filter(Boolean);
+        lines.forEach((line, i) => {
+          const [adm, name, classSec, parent, whatsapp, feeAmt, dueAmt] = line.split(',');
+          if (name) {
+            const due = Number(dueAmt || 0);
+            studentsData.unshift({
+              id: Date.now() + i,
+              adm: (adm || `SIS-CSV-${i+1}`).trim(),
+              roll: String(studentsData.length + 1).padStart(2, '0'),
+              name: name.trim(),
+              classSec: (classSec || 'Class 10-A').trim(),
+              parent: (parent || 'Parent').trim(),
+              whatsapp: (whatsapp || '+91 98250 00000').trim(),
+              feeAmt: Number(feeAmt || 12000),
+              paidAmt: Number(feeAmt || 12000) - due,
+              dueAmt: due,
+              period: 'Oct–Dec 2026',
+              overdueDays: due > 0 ? 12 : 0,
+              feeStatus: due === 0 ? 'Paid' : 'Unpaid',
+              attendance: 'Present'
+            });
+          }
+        });
+        renderAll();
+        pushActivity('Directory', `Imported ${lines.length} student records via CSV (${file.name}).`);
+        showToast(`Successfully imported ${lines.length} students from CSV!`);
+      };
+      reader.readAsText(file);
+    }
+
+    // Teachers Directory
+    function renderTeachersTable() {
+      document.getElementById('teachers-tbody').innerHTML = teachersData.map(t => `
+        <tr>
+          <td style="font-weight:600;">${t.name}</td>
+          <td><span class="pill-badge pill-zinc">${t.classAssigned}</span></td>
+          <td>${t.subject}</td>
+          <td class="font-mono" style="font-size:12px;">${t.email}</td>
+          <td><span class="pill-badge ${t.status === 'Present' ? 'pill-green' : 'pill-amber'}">${t.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function addSampleTeacher() {
+      teachersData.push({
+        name: 'Mr. Dhruv Trivedi',
+        classAssigned: 'Class 11-Com',
+        subject: 'Accountancy & Economics',
+        email: 'dhruv.trivedi@sankalpschool.edu.in',
+        status: 'Present'
+      });
+      renderTeachersTable();
+      showToast('Faculty member added.');
+    }
+
+    // Fees & Defaulter Tracker
+    function renderFeesTable() {
+      const cls = document.getElementById('fee-class-filter').value;
+      const month = document.getElementById('fee-month-filter').value;
+      const minAmt = Number(document.getElementById('fee-min-amt').value || 0);
+      const minDays = Number(document.getElementById('fee-min-days').value || 0);
+
+      const filtered = studentsData.filter(s => {
+        if (cls !== 'ALL' && s.classSec !== cls) return false;
+        if (month !== 'ALL' && s.period !== month) return false;
+        if (s.dueAmt < minAmt) return false;
+        if (s.overdueDays < minDays) return false;
+        return true;
+      });
+
+      const totalDue = filtered.reduce((acc, s) => acc + s.dueAmt, 0);
+      document.getElementById('fee-filter-summary').textContent = `Showing ${filtered.length} records • Filtered Due Total: ₹${totalDue.toLocaleString('en-IN')}`;
+
+      document.getElementById('fees-tbody').innerHTML = filtered.map(s => {
+        const badgeClass = s.feeStatus === 'Paid' ? 'pill-green' : s.feeStatus === 'Partial' ? 'pill-amber' : 'pill-rose';
+        return `
+          <tr>
+            <td><strong>${s.name}</strong><br><small style="color:var(--text-muted);">${s.classSec} • ${s.adm}</small></td>
+            <td class="font-mono" style="font-size:12px;">${s.whatsapp}</td>
+            <td>${s.period}</td>
+            <td class="font-mono">${s.overdueDays > 0 ? s.overdueDays + ' days' : '—'}</td>
+            <td class="font-mono" style="font-weight:700;">₹${s.dueAmt.toLocaleString('en-IN')}</td>
+            <td><span class="pill-badge ${badgeClass}">${s.feeStatus}</span></td>
+            <td>
+              ${s.dueAmt > 0
+                ? `<button class="btn btn-primary btn-sm" onclick="markFeePaid(${s.id})">Record Payment</button>`
+                : `<span style="font-size:12px; color:var(--text-muted);">Cleared</span>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function markFeePaid(id) {
+      const s = studentsData.find(x => x.id === id);
+      if (s) {
+        s.paidAmt += s.dueAmt;
+        s.dueAmt = 0;
+        s.overdueDays = 0;
+        s.feeStatus = 'Paid';
+      }
+      renderAll();
+      pushActivity('Accounts', `Fee cleared for ${s.name} (${s.classSec}). Receipt issued.`);
+      showToast(`Payment recorded for ${s.name}!`);
+    }
+
+    function sendBulkFeeReminders() {
+      const defaulters = studentsData.filter(s => s.dueAmt > 0);
+      sentTodayCount += defaulters.length;
+      updateWarmupUI();
+      pushActivity('WhatsApp', `Bulk Fee Reminder pushed to Anti-Ban queue for ${defaulters.length} unpaid accounts.`);
+      showToast(`Queued ${defaulters.length} personalized fee reminders via Anti-Ban worker!`);
+    }
+
+    function exportDefaultersCSV() {
+      const defaulters = studentsData.filter(s => s.dueAmt > 0);
+      const rows = ["AdmissionNo,StudentName,Class,Parent,WhatsApp,Period,OverdueDays,DueAmount"];
+      defaulters.forEach(d => rows.push(`${d.adm},${d.name},${d.classSec},${d.parent},${d.whatsapp},${d.period},${d.overdueDays},${d.dueAmt}`));
+      const blob = new Blob([rows.join('
+')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Sankalp_Fee_Defaulters_Report.csv';
+      a.click();
+    }
+
+    // Notice Broadcaster
+    function autoFillNotice() {
+      const cat = document.getElementById('notice-category').value;
+      const lang = document.getElementById('notice-lang').value;
+      document.getElementById('notice-body').value = noticeTemplates[cat][lang];
+    }
+
+    function dispatchNotice() {
+      const cat = document.getElementById('notice-category').options[document.getElementById('notice-category').selectedIndex].text;
+      const aud = document.getElementById('notice-audience').value;
+      const lang = document.getElementById('notice-lang').value.toUpperCase();
+      noticesHistory.unshift({ title: cat, audience: aud, lang, time: 'Just now' });
+      sentTodayCount += 45;
+      updateWarmupUI();
+      renderNoticesHistory();
+      pushActivity('Notice', `Broadcasted "${cat}" (${lang}) to ${aud}.`);
+      showToast(`Circular queued for ${aud} via Anti-Ban Engine!`);
+    }
+
+    function renderNoticesHistory() {
+      document.getElementById('notices-history').innerHTML = noticesHistory.map(n => `
+        <div style="padding:12px; border:1px solid var(--border-hairline); border-radius:12px; background:#FAFAFA;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong style="font-size:13.5px;">${n.title}</strong>
+            <span class="pill-badge pill-zinc">${n.lang}</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary);">Audience: ${n.audience}</div>
+          <div class="font-mono" style="font-size:11px; color:var(--text-muted); margin-top:4px;">${n.time}</div>
+        </div>
+      `).join('');
+    }
+
+    // WhatsApp QR & Sandbox
+    function renderQRCode() {
+      const qr = document.getElementById('qr-container');
+      qr.innerHTML = `
+        <svg viewBox="0 0 120 120" width="175" height="175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" fill="#ffffff"/>
+          <rect x="10" y="10" width="30" height="30" fill="none" stroke="#18181B" stroke-width="6"/>
+          <rect x="19" y="19" width="12" height="12" fill="#18181B"/>
+          <rect x="80" y="10" width="30" height="30" fill="none" stroke="#18181B" stroke-width="6"/>
+          <rect x="89" y="19" width="12" height="12" fill="#18181B"/>
+          <rect x="10" y="80" width="30" height="30" fill="none" stroke="#18181B" stroke-width="6"/>
+          <rect x="19" y="89" width="12" height="12" fill="#18181B"/>
+          <path d="M50 12h8v16h-8zm14 8h10v8H64zM48 46h24v24H48zm-36 8h16v8H12zm72 0h24v10H84zM52 82h14v26H52zm26 8h28v18H78z" fill="#18181B"/>
+          <circle cx="60" cy="58" r="7" fill="#F43F5E"/>
+        </svg>
+      `;
+    }
+
+    function simulateQRSync() {
+      const badge = document.getElementById('wa-status-badge');
+      badge.className = 'pill-badge pill-amber';
+      badge.textContent = '● Syncing Session...';
+      renderQRCode();
+      setTimeout(() => {
+        waConnected = true;
+        badge.className = 'pill-badge pill-green';
+        badge.textContent = '● Connected & Active';
+        document.getElementById('wa-top-pill').className = 'pill-badge pill-green';
+        document.getElementById('wa-top-pill').textContent = '● WhatsApp Connected';
+        showToast('WhatsApp session synced with Sankalp School device.');
+      }, 900);
+    }
+
+    function toggleWAConnection() {
+      waConnected = !waConnected;
+      const badge = document.getElementById('wa-status-badge');
+      const topPill = document.getElementById('wa-top-pill');
+      if (waConnected) {
+        badge.className = 'pill-badge pill-green';
+        badge.textContent = '● Connected & Active';
+        topPill.className = 'pill-badge pill-green';
+        topPill.textContent = '● WhatsApp Connected';
+        showToast('WhatsApp gateway reconnected.');
+      } else {
+        badge.className = 'pill-badge pill-rose';
+        badge.textContent = '● Disconnected — Scan QR';
+        topPill.className = 'pill-badge pill-rose';
+        topPill.textContent = '● WhatsApp Offline';
+        showToast('WhatsApp session logged out.');
+      }
+    }
+
+    function sendSandboxTest() {
+      if (!waConnected) {
+        showToast('Please connect WhatsApp QR first!');
+        return;
+      }
+      const phone = document.getElementById('sandbox-phone').value;
+      const jitter = Math.floor(Math.random() * 14) + 8;
+      document.getElementById('sandbox-log').innerHTML = `✅ <strong>Delivered</strong> to <span class="font-mono">${phone}</span> with ${jitter}s simulated human jitter.`;
+      sentTodayCount += 1;
+      updateWarmupUI();
+      showToast(`Test WhatsApp delivered to ${phone}`);
+    }
+
+    // Anti-Ban Engine
+    function updateWarmupUI() {
+      const cap = Number(document.getElementById('ab-daily-cap').value || 1000);
+      const pct = Math.min(100, ((sentTodayCount / cap) * 100)).toFixed(1);
+      document.getElementById('warmup-label').textContent = `${sentTodayCount.toLocaleString()} / ${cap.toLocaleString()} messages sent today (${pct}%)`;
+      document.getElementById('warmup-bar').style.width = `${pct}%`;
+    }
+
+    function toggleQueueWorker() {
+      queuePaused = !queuePaused;
+      const btn = document.getElementById('queue-toggle-btn');
+      btn.textContent = queuePaused ? '▶ Resume Queue Worker' : '⏸ Pause Queue Worker';
+      showToast(queuePaused ? 'Anti-Ban Queue Worker Paused' : 'Anti-Ban Queue Worker Resumed');
+    }
+
+    function runQueueStep() {
+      if (queuePaused) {
+        showToast('Resume the queue worker first.');
+        return;
+      }
+      sentTodayCount += 15;
+      updateWarmupUI();
+      generateSpintaxPreview();
+      showToast('Processed batch of 15 messages with randomized 8–25s jitter.');
+    }
+
+    function generateSpintaxPreview() {
+      const greetings = ['Namaste', 'Hello', 'Dear Parent'];
+      const subjects = ['aapke bacche', 'your ward'];
+      const names = ['Aarav Patel', 'Diya Shah', 'Kabir Mehta', 'Myra Trivedi'];
+      const statuses = ['aaj Sankalp International School mein absent hain', 'is marked absent today at Sankalp International School'];
+      const endings = ['.', '. 🙏', ' — Campus Desk'];
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      document.getElementById('spintax-output').textContent = `${pick(greetings)}, ${pick(subjects)} ${pick(names)} ${pick(statuses)}${pick(endings)}`;
+    }
+
+    // Charts
+    let chartsInitialized = false;
+    function initCharts() {
+      if (chartsInitialized) return;
+      chartsInitialized = true;
+
+      new Chart(document.getElementById('classChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Nur–KG', '1–2', '3–5', '6–8', '9–10', '11–12'],
+          datasets: [{
+            label: 'Attendance %',
+            data: [92, 95, 94, 96, 93, 95],
+            backgroundColor: ['#F43F5E', '#FB923C', '#8B5CF6', '#18181B', '#F43F5E', '#FB923C'],
+            borderRadius: 8
+          }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { min: 75, max: 100 } } }
+      });
+
+      new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          datasets: [{
+            label: 'Campus Turnout %',
+            data: [93.1, 94.0, 92.8, 94.5, 93.9, 94.2],
+            borderColor: '#18181B',
+            backgroundColor: 'rgba(244, 63, 94, 0.12)',
+            fill: true,
+            tension: 0.35
+          }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { min: 85, max: 100 } } }
+      });
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span>✦</span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+  </script>
+</body>
+</html>
